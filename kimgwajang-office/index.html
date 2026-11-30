@@ -52,12 +52,16 @@
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
     letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
     min-height:100vh;
     padding-bottom:calc(96px + var(--safe-b));
     overscroll-behavior-y:contain;
   }
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   img{display:block;max-width:100%}
+  html{scrollbar-width:none}
+  body::-webkit-scrollbar{display:none}
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
 
   /* ---------- top bar ---------- */
@@ -139,7 +143,7 @@
   .hero-sub{margin:9px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);font-weight:600}
   .hero-meta{
     margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);
-    display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);font-weight:600;
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--muted);font-weight:600;
   }
   .hero-meta b{color:var(--ink2);font-weight:800}
 
