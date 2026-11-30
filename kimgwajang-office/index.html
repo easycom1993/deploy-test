@@ -180,11 +180,11 @@
     width:42px;height:42px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
     font-size:20px;background:var(--tone-soft,#F6F1EA);
   }
-  .ccard .txt{min-width:0;flex:1}
+  .ccard .txt{min-width:0;flex:1;display:block}
   .ccard .t-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;letter-spacing:-0.02em}
-  .ccard .t-sub{margin-top:2px;font-size:11px;color:var(--muted);font-weight:650}
+  .ccard .t-sub{display:block;margin-top:2px;font-size:11px;color:var(--muted);font-weight:650}
   .ccard .pill{
-    display:inline-block;margin-top:7px;font-size:10.5px;font-weight:800;
+    display:block;width:fit-content;margin-top:7px;font-size:10.5px;font-weight:800;
     color:var(--tone,var(--red));background:var(--tone-soft,#FDECE8);
     padding:4px 8px;border-radius:8px;
   }
@@ -238,9 +238,9 @@
     display:grid;place-items:center;background:#fff;margin-top:1px;transition:all .2s ease;
   }
   .box svg{width:13px;height:13px;color:#fff;opacity:0;transform:scale(.6);transition:all .2s ease}
-  .chk .c-txt{min-width:0;flex:1}
-  .chk .c-main{font-size:12.8px;font-weight:750;line-height:1.45;letter-spacing:-0.01em}
-  .chk .c-due{margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:700}
+  .chk .c-txt{min-width:0;flex:1;display:block}
+  .chk .c-main{display:block;font-size:12.8px;font-weight:750;line-height:1.45;letter-spacing:-0.01em}
+  .chk .c-due{display:block;margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:700}
   .chk.done{background:#FBF8F3}
   .chk.done .box{background:var(--green);border-color:var(--green)}
   .chk.done .box svg{opacity:1;transform:scale(1)}
