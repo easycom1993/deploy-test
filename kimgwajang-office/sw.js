@@ -1,5 +1,5 @@
 /* 김과장 오피스 service worker — 셸은 캐시, status.json 은 네트워크 우선 */
-const VERSION = "kgw-v1";
+const VERSION = "kgw-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -33,16 +33,19 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // 데이터는 항상 최신 우선, 실패 시 캐시로
-  if (url.pathname.endsWith("/status.json")) {
+  // 데이터와 화면(index.html)은 항상 최신 우선, 실패 시 캐시로
+  const isData = url.pathname.endsWith("/status.json");
+  const isDoc = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/preview.html");
+  if (isData || isDoc) {
+    const key = isData ? "./status.json" : req;
     e.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put("./status.json", copy));
+          caches.open(VERSION).then((c) => c.put(key, copy));
           return res;
         })
-        .catch(() => caches.match("./status.json"))
+        .catch(() => caches.match(key).then((hit) => hit || caches.match("./index.html")))
     );
     return;
   }
