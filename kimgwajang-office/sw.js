@@ -1,0 +1,65 @@
+/* 김과장 오피스 service worker — 셸은 캐시, status.json 은 네트워크 우선 */
+const VERSION = "kgw-v1";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./status.json",
+  "./banner.jpg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-512-maskable.png",
+  "./apple-touch-icon.png",
+  "./favicon.png"
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(
+    caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  // 데이터는 항상 최신 우선, 실패 시 캐시로
+  if (url.pathname.endsWith("/status.json")) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put("./status.json", copy));
+          return res;
+        })
+        .catch(() => caches.match("./status.json"))
+    );
+    return;
+  }
+
+  // 그 외 정적 파일은 캐시 우선 + 백그라운드 갱신
+  e.respondWith(
+    caches.match(req).then((hit) => {
+      const net = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => hit);
+      return hit || net;
+    })
+  );
+});
