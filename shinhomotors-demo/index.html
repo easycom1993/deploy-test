@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181d">
+<title>신호정비 · 30초 사진 견적 &amp; 정비 예약</title>
+<meta name="description" content="차종·부위·사진 3장이면 끝. 사장님이 사진을 직접 보고 항목별로 정확한 견적을 카톡으로 보내드립니다. 부산 금정구 신호정비.">
+<meta property="og:title" content="신호정비 · 30초 사진 견적">
+<meta property="og:description" content="전화 견적의 딜레마 없이, 사진으로 정확한 견적을 먼저 받으세요.">
+<style>
+  :root{
+    --ink:#12161b;
+    --ink-2:#1c222a;
+    --paper:#f5f6f8;
+    --card:#ffffff;
+    --line:#e3e7ec;
+    --line-2:#eef1f5;
+    --muted:#68727d;
+    --muted-2:#8b949e;
+    --amber:#ff8a1f;
+    --amber-2:#ffb020;
+    --amber-soft:#fff4e6;
+    --green:#12a05c;
+    --green-soft:#e8f7ef;
+    --kakao:#fee500;
+    --red:#e5484d;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(16,22,30,.08);
+    --shadow-sm:0 4px 14px rgba(16,22,30,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body,p,li,span,b,div{word-break:keep-all;overflow-wrap:break-word}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%;
+    padding-bottom:104px;
+  }
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer}
+  input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
+  .wrap{max-width:430px;margin:0 auto;padding:0 16px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:-.01em}
+
+  /* ───────── header ───────── */
+  header.top{
+    position:sticky;top:0;z-index:40;background:rgba(18,22,27,.94);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .top-in{max-width:430px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--amber-2),var(--amber) 55%,#f06a00);
+    display:grid;place-items:center;
+  }
+  .brand-mark svg{width:20px;height:20px}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-txt b{color:#fff;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .brand-txt span{color:#98a2ad;font-size:10.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .utm-chip{
+    margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+    padding:5px 9px;border-radius:99px;color:#cdd4dc;font-size:10.5px;font-weight:600;
+    max-width:44vw;overflow:hidden;
+  }
+  .utm-chip i{width:6px;height:6px;border-radius:99px;background:var(--amber-2);box-shadow:0 0 0 3px rgba(255,176,32,.18);flex:0 0 auto}
+  .utm-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ───────── hero ───────── */
+  .hero{background:var(--ink);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-40px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(255,138,31,.35),transparent 62%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--amber-2);text-transform:uppercase}
+  .eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--amber-2)}
+  h1{margin:10px 0 10px;font-size:29px;line-height:1.24;letter-spacing:-.035em;font-weight:800}
+  h1 em{font-style:normal;color:var(--amber-2)}
+  .hero p{margin:0 0 18px;color:#b7c0ca;font-size:14.5px;line-height:1.6}
+  .hero-cta{display:flex;gap:9px}
+  .btn{
+    border:0;border-radius:14px;padding:15px 16px;font-size:15px;font-weight:800;letter-spacing:-.01em;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(180deg,#ffa13a,var(--amber));color:#1a1206;box-shadow:0 8px 20px rgba(255,138,31,.28)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:none}
+  .hero-notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero-notes span{
+    font-size:11px;color:#cfd6de;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.05);border-radius:99px;padding:5px 10px;
+  }
+  .stat-strip{
+    margin-top:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;padding:12px 6px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;
+  }
+  .stat-strip div + div{border-left:1px solid rgba(255,255,255,.1)}
+  .stat-strip b{display:block;font-size:16px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .stat-strip span{font-size:10.5px;color:#9aa5b0;letter-spacing:-.01em}
+
+  /* ───────── sections ───────── */
+  section{padding:30px 0 4px;scroll-margin-top:62px}
+  .sec-head{margin-bottom:14px}
+  .sec-head .kicker{font-size:11.5px;font-weight:800;color:var(--amber);letter-spacing:.05em}
+  .sec-head h2{margin:5px 0 6px;font-size:21px;line-height:1.3;letter-spacing:-.03em;font-weight:800}
+  .sec-head p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* process */
+  .process{display:flex;flex-direction:column;gap:0}
+  .step{display:flex;gap:13px;position:relative;padding-bottom:18px}
+  .step:last-child{padding-bottom:0}
+  .step::before{
+    content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;
+    background:linear-gradient(180deg,var(--line),transparent);
+  }
+  .step:last-child::before{display:none}
+  .step-no{
+    width:32px;height:32px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:#fff;border:1px solid var(--line);color:var(--amber);font-weight:800;font-size:13px;
+    box-shadow:var(--shadow-sm);z-index:1;
+  }
+  .step:first-child .step-no{background:var(--ink);border-color:var(--ink);color:#fff}
+  .step-body{padding-top:2px}
+  .step-body b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .step-body span{display:block;color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px}
+
+  /* price guide */
+  .guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .guide-row{
+    display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2);
+    background:#fff;width:100%;text-align:left;border-left:0;border-right:0;border-top:0;
+  }
+  .guide-row:last-child{border-bottom:0}
+  .guide-row:active{background:var(--amber-soft)}
+  .guide-row .part{font-size:14px;font-weight:700;letter-spacing:-.02em;flex:1 1 auto}
+  .guide-row .part small{display:block;font-weight:500;color:var(--muted-2);font-size:11.5px;margin-top:1px;letter-spacing:-.01em}
+  .guide-row .price{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+  .guide-row .price i{font-style:normal;color:var(--muted-2);font-weight:600;font-size:11px;margin-left:2px}
+  .guide-row .go{color:var(--amber);font-size:16px;font-weight:800;margin-left:2px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .cmp{border-radius:12px;padding:11px 12px;border:1px solid var(--line);background:#fff}
+  .cmp b{display:block;font-size:12px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px}
+  .cmp span{display:block;font-size:11px;line-height:1.5;color:var(--muted)}
+  .cmp.old{background:#f1f3f6;border-style:dashed}
+  .cmp.old b{color:#8b949e}
+  .cmp.old b::before{content:"✕ ";color:#adb5bd}
+  .cmp.new{background:var(--ink);border-color:var(--ink)}
+  .cmp.new b{color:#fff}
+  .cmp.new b::before{content:"✓ ";color:var(--amber-2)}
+  .cmp.new span{color:#b7c0ca}
+  .guide-note{display:flex;gap:7px;margin-top:10px;color:var(--muted);font-size:11.5px;line-height:1.55}
+  .guide-note b{color:var(--ink);font-weight:700}
+
+  /* principles */
+  .cards3{display:grid;gap:9px;margin-top:12px}
+  .p-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+  .p-card .ic{width:26px;height:26px;border-radius:9px;background:var(--amber-soft);color:#c96a00;display:grid;place-items:center;flex:0 0 auto;font-size:13px;font-weight:800}
+  .p-card b{font-size:13px;display:block;letter-spacing:-.02em}
+  .p-card span{font-size:11.5px;color:var(--muted);line-height:1.5;display:block;margin-top:1px}
+
+  /* form */
+  form{margin-top:4px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 15px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+  .fhead{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .fhead .n{width:22px;height:22px;border-radius:7px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+  .fhead b{font-size:15px;font-weight:800;letter-spacing:-.025em}
+  .fhead .req{font-size:10px;color:#d9480f;background:#fff0e8;border-radius:5px;padding:2px 5px;font-weight:700;margin-left:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .field{display:block;margin-bottom:10px}
+  .field:last-child{margin-bottom:0}
+  .field > span.lbl{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:5px;letter-spacing:-.01em}
+  .inp{
+    width:100%;border:1px solid var(--line);background:#fbfcfd;border-radius:11px;padding:12px 12px;
+    font-size:16px;line-height:1.3;outline:none;transition:border-color .12s,background .12s;
+    appearance:none;-webkit-appearance:none;
+  }
+  .inp::placeholder{color:#aab2bb}
+  .inp:focus{border-color:var(--amber);background:#fff;box-shadow:0 0 0 3px rgba(255,138,31,.12)}
+  textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
+  select.inp{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%2368727d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    border:1px solid var(--line);background:#fbfcfd;border-radius:99px;padding:9px 13px;
+    font-size:13px;font-weight:700;color:#414a54;letter-spacing:-.02em;transition:all .12s;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.small{padding:7px 11px;font-size:12px;font-weight:600;color:var(--muted)}
+  .chip.small[aria-pressed="true"]{background:var(--amber-soft);border-color:#ffd7a8;color:#b45309}
+
+  /* photo */
+  .drop{
+    border:1.5px dashed #cdd4dd;border-radius:14px;background:#fbfcfd;
+    padding:20px 14px;text-align:center;transition:all .15s;position:relative;
+  }
+  .drop:active{background:var(--amber-soft);border-color:var(--amber)}
+  .drop .cam{
+    width:44px;height:44px;margin:0 auto 9px;border-radius:14px;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;box-shadow:var(--shadow-sm);
+  }
+  .drop b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .drop span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .drop input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+  .sample-btn{
+    margin-top:10px;width:100%;border:1px solid #ffd7a8;background:var(--amber-soft);color:#b45309;
+    border-radius:11px;padding:11px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .sample-btn:active{transform:scale(.99)}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px}
+  .thumb{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#eef1f5;border:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .x{
+    position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:99px;border:0;
+    background:rgba(16,20,24,.72);color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0;
+  }
+  .photo-count{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:11.5px;color:var(--muted)}
+  .photo-count b{color:var(--ink)}
+  .err{color:var(--red);font-size:11.5px;font-weight:700;margin-top:6px;display:none}
+  .err.on{display:block}
+
+  .submit-box{padding:2px 0 8px}
+  .submit-box .btn{box-shadow:0 10px 24px rgba(255,138,31,.3)}
+  .fineprint{margin:9px 2px 0;font-size:10.5px;color:var(--muted-2);line-height:1.5;text-align:center}
+
+  /* cream: 데모 안내 */
+  .demo-note{
+    margin-top:10px;display:flex;gap:8px;align-items:flex-start;background:#f1f5f9;border:1px solid #e2e8f0;
+    border-radius:11px;padding:10px 12px;font-size:11px;color:#526072;line-height:1.5;
+  }
+  .demo-note b{color:#334155}
+
+  /* footer */
+  footer{padding:26px 0 10px;text-align:center}
+  footer .fbrand{font-weight:800;font-size:14px;letter-spacing:-.02em}
+  footer .addr{color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.6}
+  footer .powered{margin-top:10px;font-size:10.5px;color:var(--muted-2)}
+
+  /* sticky bottom */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:#fbfcfd;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(16,22,30,.06);
+  }
+  .sticky-cta .inner{max-width:430px;margin:0 auto;display:flex;gap:9px;align-items:center}
+  .sticky-cta .pill{
+    flex:1;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:14px 16px;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:7px;
+    box-shadow:0 10px 24px rgba(18,22,27,.22);
+  }
+  .sticky-cta .meta{font-size:10px;color:var(--muted);text-align:right;line-height:1.35;flex:0 0 auto}
+
+  /* ───────── overlay ───────── */
+  .overlay{
+    position:fixed;inset:0;z-index:80;background:rgba(10,13,17,.55);backdrop-filter:blur(3px);
+    display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .overlay.on{display:block}
+  .sheet{
+    max-width:460px;margin:0 auto;min-height:100%;background:#f2f4f6;
+    animation:up .28s cubic-bezier(.2,.8,.25,1);
+  }
+  @keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-bar{
+    position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;
+    background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;
+  }
+  .sheet-bar .svc{width:34px;height:34px;border-radius:10px;background:var(--amber-soft);display:grid;place-items:center;flex:0 0 auto}
+  .sheet-bar b{font-size:14px;font-weight:800;letter-spacing:-.02em;display:block}
+  .sheet-bar span{font-size:10.5px;color:var(--muted)}
+  .sheet-bar .close{
+    margin-left:auto;border:0;background:#f1f3f5;color:#495057;border-radius:10px;padding:8px 12px;
+    font-size:12px;font-weight:800;
+  }
+  .kakao{background:#b2c7d9;padding:14px 12px 18px;min-height:330px}
+  .k-head{text-align:center;margin-bottom:12px}
+  .k-head .t{display:inline-block;background:rgba(255,255,255,.55);border-radius:99px;padding:4px 11px;font-size:10.5px;color:#3a4a57;font-weight:700}
+  .k-msg{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start}
+  .k-avatar{width:30px;height:30px;border-radius:11px;background:#fff;flex:0 0 auto;display:grid;place-items:center;font-size:10px;font-weight:800;color:#b45309;border:1px solid #dbe4ec}
+  .k-bubble{background:#fff;border-radius:4px 13px 13px 13px;padding:10px 12px;max-width:82%;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:12.5px;line-height:1.6;color:#1f2a33;word-break:keep-all}
+  .k-bubble .ttl{font-weight:800;display:block;margin-bottom:4px;font-size:12.5px}
+  .k-bubble .row{display:flex;gap:6px;font-size:12px;color:#3d4b57}
+  .k-bubble .row span:first-child{color:#7b8794;flex:0 0 54px}
+  .k-bubble .row span:last-child{font-weight:600;word-break:break-all}
+  .k-bubble .divider{height:1px;background:#eef1f4;margin:7px 0}
+  .k-photos{display:flex;gap:5px;margin-top:8px}
+  .k-photos img{width:62px;height:62px;object-fit:cover;border-radius:8px}
+  .k-time{font-size:9.5px;color:#6b7b89;align-self:flex-end;flex:0 0 auto;margin-left:auto;padding-top:2px}
+  .k-msg.mine{flex-direction:row-reverse}
+  .k-msg.mine .k-bubble{background:var(--kakao);border-radius:13px 4px 13px 13px;color:#241f10}
+  .k-msg.mine .k-bubble .row span:first-child{color:#7a6a2a}
+  .k-msg.mine .k-time{margin-left:0;margin-right:auto}
+  .k-system{text-align:center;margin:4px 0 12px}
+  .k-system span{display:inline-block;background:rgba(255,255,255,.5);border-radius:99px;padding:4px 10px;font-size:10px;color:#3a4a57}
+
+  .sheet-body{padding:14px 14px 26px}
+  .ok-banner{
+    background:linear-gradient(160deg,#10231a,#132b20);color:#fff;border-radius:16px;padding:16px;
+    display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow);margin-bottom:12px;
+  }
+  .ok-banner .tick{width:34px;height:34px;border-radius:99px;background:var(--green);display:grid;place-items:center;flex:0 0 auto;font-size:16px;font-weight:800}
+  .ok-banner b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .ok-banner span{display:block;font-size:11.5px;color:#a9c8b7;margin-top:3px;line-height:1.5}
+
+  .utm-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+  .utm-card .ch{
+    display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;color:#8a6a00;
+    background:#fffbe6;border:1px solid #ffe58f;border-radius:99px;padding:4px 9px;width:fit-content;margin-bottom:10px;
+  }
+  .utm-main{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .utm-main .src{
+    flex:1;min-width:0;background:var(--ink);color:#fff;border-radius:12px;padding:11px 12px;
+  }
+  .utm-main .src small{display:block;font-size:9.5px;color:#95a1ad;font-weight:700;letter-spacing:.03em;margin-bottom:2px}
+  .utm-main .src b{font-size:13.5px;font-weight:800;letter-spacing:-.01em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .utm-main .arrow{color:var(--muted-2);font-weight:800;flex:0 0 auto}
+  .utm-main .res{flex:1;background:var(--green-soft);border:1px solid #c3ecd5;border-radius:12px;padding:11px 12px}
+  .utm-main .res small{display:block;font-size:9.5px;color:#0b7a45;font-weight:700;margin-bottom:2px}
+  .utm-main .res b{font-size:13.5px;font-weight:800;color:#0b7a45;letter-spacing:-.01em}
+  .utm-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 12px}
+  .utm-meta div{background:#f7f9fb;border:1px solid var(--line-2);border-radius:10px;padding:8px 9px}
+  .utm-meta small{display:block;font-size:9.5px;color:var(--muted-2);font-weight:700}
+  .utm-meta b{font-size:11.5px;font-weight:700;letter-spacing:-.01em;display:block;margin-top:1px;word-break:break-all}
+  .bars{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .bar-row{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;font-size:11px}
+  .bar-row .nm{color:#44505c;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row .tr{height:9px;background:#eef2f6;border-radius:99px;overflow:hidden}
+  .bar-row .tr i{display:block;height:100%;border-radius:99px;background:#cfd8e3}
+  .bar-row.hot .tr i{background:linear-gradient(90deg,var(--amber-2),var(--amber))}
+  .bar-row.hot .nm{color:var(--ink)}
+  .bar-row.hot .nm::after{content:" +1";color:var(--amber);font-weight:800}
+  .bar-row .vv{text-align:right;font-weight:800;color:#44505c}
+  .bar-row.hot .vv{color:var(--amber)}
+  .chart-note{font-size:10px;color:var(--muted-2);margin-top:9px;line-height:1.5}
+
+  .admin-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+  .admin-card h4{margin:0 0 9px;font-size:12px;font-weight:800;color:#44505c;display:flex;align-items:center;gap:6px}
+  .admin-card h4 span{background:#eef2f6;color:#5a6673;border-radius:5px;padding:2px 6px;font-size:9.5px;font-weight:800}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line-2);font-size:11.5px}
+  .kv:last-child{border-bottom:0}
+  .kv span{color:var(--muted);flex:0 0 auto}
+  .kv b{font-weight:700;text-align:right;word-break:break-all}
+  .reply-demo{margin-top:10px;background:#fffbe6;border:1px solid #ffe58f;border-radius:11px;padding:11px;font-size:11.5px;line-height:1.6;color:#4a3d09}
+  .reply-demo b{display:block;color:#8a6a00;font-size:10px;margin-bottom:4px;letter-spacing:.03em}
+  .sheet-actions{display:flex;gap:8px}
+  .sheet-actions .btn{font-size:13.5px;padding:13px}
+  .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .sheet-foot{font-size:10px;color:var(--muted-2);text-align:center;margin-top:10px;line-height:1.55}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);z-index:90;
+    background:#14181d;color:#fff;font-size:12px;font-weight:700;padding:10px 14px;border-radius:99px;
+    opacity:0;pointer-events:none;transition:all .22s;box-shadow:0 10px 24px rgba(0,0,0,.28);max-width:80vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 3.2c-3 .4-5.3 2.4-6.1 5.2L3.8 13.2a2 2 0 0 0 0 2.8l1.6 1.6a2 2 0 0 0 2.8 0l4.8-4.8c2.8-.8 4.8-3.1 5.2-6.1l-3 1.7-2.6-.7-.7-2.6 2.8-1.9Z" fill="#1a1206"/></svg>
+      </div>
+      <div class="brand-txt">
+        <b>신호정비</b>
+        <span>부산 금정구 개좌로 93 · 판금·도색</span>
+      </div>
+    </div>
+    <div class="utm-chip" title="이 페이지에 들어온 유입 경로"><i></i><span id="utmChip">youtube_shorts</span></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">사진 3장이면 견적이 먼저 옵니다</div>
+    <h1>30초 사진 견적,<br><em>전화 없이 예약까지</em></h1>
+    <p>차종·부위·사진만 올려 주세요.<br>사장님이 사진을 직접 보고 <b style="color:#fff">항목별로 나눈 정확한 견적</b>을<br>카톡으로 보내드립니다.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" data-scroll="#request">사진으로 견적 받기 →</button>
+    </div>
+    <div class="hero-notes">
+      <span>낮춰 부르는 견적 없음</span>
+      <span>높여 부르는 견적 없음</span>
+      <span>작업 전·후 사진 공개</span>
+    </div>
+    <div class="stat-strip">
+      <div><b>30초</b><span>사진 접수</span></div>
+      <div><b>10분</b><span>사장님 확인</span></div>
+      <div><b>카톡</b><span>항목별 견적</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">TRANSPARENT QUOTE</div>
+      <h2>투명 견적은 이렇게 진행됩니다</h2>
+      <p>견적을 부르지 않고, 사진을 보고 정합니다. 그래서 손해 보는 견적도, 겁나는 견적도 없습니다.</p>
+    </div>
+    <div class="process">
+      <div class="step">
+        <div class="step-no">1</div>
+        <div class="step-body"><b>사진으로 접수</b><span>차종·부위·파손 사진 1~6장. 30초면 끝납니다.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-no">2</div>
+        <div class="step-body"><b>사장님이 직접 확인</b><span>판금도색 공장 대표가 사진을 보고 손상 범위와 작업 방법을 판단합니다.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-no">3</div>
+        <div class="step-body"><b>항목별 견적 회신</b><span>판금·도색·부품·기타를 나눠서 카톡으로 보내드립니다. 추가 비용은 작업 전에 먼저 알립니다.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-no">4</div>
+        <div class="step-body"><b>예약·입고</b><span>원하는 날짜로 예약. 렌트가 필요하면 협력 업체로 연결해 드립니다.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-no">5</div>
+        <div class="step-body"><b>작업 전·후 사진</b><span>진행 상황을 사진으로 보내드리고, 출고 때 전·후를 함께 확인합니다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">PRICE GUIDE</div>
+      <h2>예상 견적 가이드</h2>
+      <p>아래 범위를 먼저 보시면 &lsquo;비싼가?&rsquo; 걱정이 줄어듭니다. 실제 견적은 사진 확인 후 확정됩니다.</p>
+    </div>
+    <div class="guide" id="guide">
+      <button class="guide-row" data-part="앞 범퍼">
+        <div class="part">앞·뒤 범퍼 도색<small>긁힘·도색 벗겨짐</small></div>
+        <div class="price">18~28<i>만원</i></div><div class="go">›</div>
+      </button>
+      <button class="guide-row" data-part="휀다">
+        <div class="part">휀다 판금 + 도색<small>찌그러짐·단차</small></div>
+        <div class="price">28~45<i>만원</i></div><div class="go">›</div>
+      </button>
+      <button class="guide-row" data-part="도어">
+        <div class="part">도어 판금 + 도색<small>문콕·주차 접촉</small></div>
+        <div class="price">30~48<i>만원</i></div><div class="go">›</div>
+      </button>
+      <button class="guide-row" data-part="보닛/트렁크">
+        <div class="part">보닛·트렁크 도색<small>돌빵·스크래치</small></div>
+        <div class="price">30~50<i>만원</i></div><div class="go">›</div>
+      </button>
+      <button class="guide-row" data-part="루프">
+        <div class="part">루프 도색<small>우박·광택 손상</small></div>
+        <div class="price">35~55<i>만원</i></div><div class="go">›</div>
+      </button>
+      <button class="guide-row" data-part="경정비">
+        <div class="part">경정비<small>엔진오일·소모품·타이어</small></div>
+        <div class="price">6~15<i>만원</i></div><div class="go">›</div>
+      </button>
+    </div>
+    <div class="guide-note">
+      <span>ⓘ</span>
+      <div>차종·색상·손상 깊이에 따라 달라집니다. <b>보험 처리(자차·상대방) 시 자기부담금</b>은 견적서에 함께 적어 드립니다.</div>
+    </div>
+    <div class="compare">
+      <div class="cmp old">
+        <b>전화 견적</b>
+        <span>상태를 못 보니 낮게 부르면 손해, 높게 부르면 이탈</span>
+      </div>
+      <div class="cmp new">
+        <b>사진 견적</b>
+        <span>사진으로 확인하고 항목별 금액을 문서로 회신</span>
+      </div>
+    </div>
+
+    <div class="cards3">
+      <div class="p-card"><div class="ic">1</div><div><b>항목별로 나눠서</b><span>판금 / 도색 / 부품 / 기타 — 뭉뚱그린 금액은 보내지 않습니다.</span></div></div>
+      <div class="p-card"><div class="ic">2</div><div><b>사진과 함께</b><span>견적서에 파손 부위 사진과 작업 범위를 같이 적어 드립니다.</span></div></div>
+      <div class="p-card"><div class="ic">3</div><div><b>작업 전 승인</b><span>추가 비용이 생기면 작업을 시작하기 전에 먼저 여쭙습니다.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">30-SECOND REQUEST</div>
+      <h2>사진 견적 요청</h2>
+      <p>아래 4가지만 채우면 접수됩니다. 사진은 파손 부위가 보이게 1장만 있어도 됩니다.</p>
+    </div>
+
+    <form id="quoteForm" novalidate autocomplete="on">
+      <div class="fcard">
+        <div class="fhead"><div class="n">1</div><b>차종 · 연식</b><span class="req">필수</span></div>
+        <label class="field">
+          <span class="lbl">차종</span>
+          <input class="inp" id="carModel" name="carModel" type="text" inputmode="text" placeholder="예) 아반떼 CN7, 쏘나타, K5" autocomplete="off">
+        </label>
+        <div class="grid2">
+          <label class="field">
+            <span class="lbl">연식</span>
+            <select class="inp" id="carYear" name="carYear"></select>
+          </label>
+          <label class="field">
+            <span class="lbl">보험 처리</span>
+            <select class="inp" id="insurance" name="insurance">
+              <option value="미정">미정 / 모름</option>
+              <option value="자차">자차 보험</option>
+              <option value="상대방">상대방 보험</option>
+              <option value="현금">현금(미수선)</option>
+            </select>
+          </label>
+        </div>
+        <div class="err" id="errModel">차종을 입력해 주세요.</div>
+      </div>
+
+      <div class="fcard">
+        <div class="fhead"><div class="n">2</div><b>부위 · 증상</b><span class="req">필수</span></div>
+        <div class="chips" id="partChips" role="group" aria-label="파손 부위 선택">
+          <button type="button" class="chip" data-part="앞 범퍼" aria-pressed="false">앞 범퍼</button>
+          <button type="button" class="chip" data-part="뒤 범퍼" aria-pressed="false">뒤 범퍼</button>
+          <button type="button" class="chip" data-part="휀다" aria-pressed="false">휀다</button>
+          <button type="button" class="chip" data-part="도어" aria-pressed="false">도어</button>
+          <button type="button" class="chip" data-part="보닛/트렁크" aria-pressed="false">보닛/트렁크</button>
+          <button type="button" class="chip" data-part="루프" aria-pressed="false">루프</button>
+          <button type="button" class="chip" data-part="사이드미러" aria-pressed="false">사이드미러</button>
+          <button type="button" class="chip" data-part="판금 필요" aria-pressed="false">판금 필요</button>
+          <button type="button" class="chip" data-part="도색만" aria-pressed="false">도색만</button>
+          <button type="button" class="chip" data-part="경정비" aria-pressed="false">경정비</button>
+        </div>
+        <label class="field" style="margin-top:12px">
+          <span class="lbl">증상 (선택)</span>
+          <textarea class="inp" id="symptom" name="symptom" placeholder="예) 주차 중 기둥에 긁혔어요. 도색이 벗겨지고 살짝 들어갔습니다."></textarea>
+        </label>
+        <div class="err" id="errPart">부위를 하나 이상 선택해 주세요.</div>
+      </div>
+
+      <div class="fcard">
+        <div class="fhead"><div class="n">3</div><b>파손 사진</b><span class="req">권장</span></div>
+        <div class="drop" id="drop">
+          <div class="cam">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2c.5 0 1-.3 1.3-.8l.6-1c.2-.4.6-.7 1.1-.7h4.6c.5 0 .9.3 1.1.7l.6 1c.3.5.8.8 1.3.8h1.2A2.5 2.5 0 0 1 22 8.5v8A2.5 2.5 0 0 1 19.5 19h-13A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="#56616d" stroke-width="1.6"/><circle cx="13" cy="12.5" r="3.4" stroke="#56616d" stroke-width="1.6"/></svg>
+          </div>
+          <b>사진 찍기 / 앨범에서 선택</b>
+          <span>파손 부위가 보이게 1~6장</span>
+          <input type="file" id="fileInput" accept="image/*" multiple aria-label="파손 사진 선택">
+        </div>
+        <button type="button" class="sample-btn" id="sampleBtn">📷 샘플 사진으로 체험해 보기</button>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="photo-count"><span>첨부 <b id="photoN">0</b> / 6장</span><span>사진은 견적 확인용으로만 사용됩니다</span></div>
+      </div>
+
+      <div class="fcard">
+        <div class="fhead"><div class="n">4</div><b>예약 희망일 · 연락처</b><span class="req">필수</span></div>
+        <div class="chips" id="dateChips" style="margin-bottom:11px">
+          <button type="button" class="chip small" data-day="today">오늘</button>
+          <button type="button" class="chip small" data-day="tomorrow">내일</button>
+          <button type="button" class="chip small" data-day="sat">이번 주 토요일</button>
+          <button type="button" class="chip small" data-day="next">다음 주</button>
+        </div>
+        <div class="grid2">
+          <label class="field">
+            <span class="lbl">희망 날짜</span>
+            <input class="inp" id="hopeDate" type="date" name="hopeDate">
+          </label>
+          <label class="field">
+            <span class="lbl">희망 시간</span>
+            <select class="inp" id="hopeTime" name="hopeTime">
+              <option value="오전(09~12시)">오전 (09~12시)</option>
+              <option value="오후(13~18시)">오후 (13~18시)</option>
+              <option value="상관없음">상관없음</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span class="lbl">연락처</span>
+          <input class="inp" id="phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+        </label>
+        <label class="field">
+          <span class="lbl">성함 (선택)</span>
+          <input class="inp" id="name" name="name" type="text" placeholder="예) 홍길동" autocomplete="name">
+        </label>
+        <div class="err" id="errDate">희망 날짜와 연락처를 확인해 주세요.</div>
+      </div>
+
+      <div class="submit-box">
+        <button class="btn btn-primary" type="submit" id="submitBtn">사진 견적 요청 보내기</button>
+        <div class="demo-note"><span>ⓘ</span><div><b>데모 화면입니다.</b> 실제로 카톡이 전송되지는 않습니다. 정식 오픈 시 사장님 카톡 알림톡으로 접수됩니다.</div></div>
+        <div class="fineprint">사진과 연락처는 견적 회신 목적으로만 사용되며, 견적 완료 후 요청 시 바로 삭제합니다.</div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">신호정비 · 신호TV</div>
+    <div class="addr">부산광역시 금정구 개좌로 93<br>판금 · 도색 · 수입차 보험수리 · 경정비</div>
+    <div class="powered">이 페이지는 연산스타가 제작한 데모(2026.12)입니다.</div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <div class="inner">
+    <button class="pill" data-scroll="#request">사진으로 30초 견적 받기 →</button>
+    <div class="meta">토요일 09–13시<br>상담 가능</div>
+  </div>
+</div>
+
+<!-- ══════════ 결과 시트 ══════════ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="접수 완료 및 성과 리포트">
+  <div class="sheet">
+    <div class="sheet-bar">
+      <div class="svc">📷</div>
+      <div style="min-width:0">
+        <b>사진 견적 접수 완료</b>
+        <span>카톡 전송 미리보기와 유입 성과 리포트</span>
+      </div>
+      <button class="close" id="closeTop" type="button">닫기</button>
+    </div>
+
+    <div class="kakao">
+      <div class="k-head"><span class="t">신호정비 김학봉 대표 · 카카오톡</span></div>
+      <div class="k-system"><span id="kTime">오늘 오전 10:12 · 자동 알림</span></div>
+
+      <div class="k-msg mine">
+        <div class="k-bubble" id="kakaoMsg"></div>
+        <div class="k-time">방금</div>
+      </div>
+      <div class="k-msg">
+        <div class="k-avatar">신호</div>
+        <div class="k-bubble">
+          <span class="ttl">사장님 회신 예시</span>
+          <div style="color:#3d4b57">사진 확인했습니다. 범퍼는 도색만, 휀다는 판금이 조금 필요합니다.<br>
+          · 범퍼 도색 22만<br>· 휀다 판금+도색 34만<br><b>합계 56만 원(부가세 포함)</b><br>
+          수요일 오전 입고 가능합니다.</div>
+        </div>
+        <div class="k-time">10분 후</div>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+      <div class="ok-banner">
+        <div class="tick">✓</div>
+        <div>
+          <b>접수가 완료되었습니다</b>
+          <span>사장님 확인 후 10분 내에 카톡으로 항목별 견적을 보내드립니다. 예약 희망일은 견적과 함께 확정됩니다.</span>
+        </div>
+      </div>
+
+      <div class="utm-card">
+        <div class="ch">📊 UTM 유입 성과 리포트 <span style="font-weight:600;color:#a07800">· 데모</span></div>
+        <div class="utm-main">
+          <div class="src"><small>유입 영상</small><b id="reportSrc">youtube_shorts</b></div>
+          <div class="arrow">→</div>
+          <div class="res"><small>이번 접수</small><b>견적 문의 +1건</b></div>
+        </div>
+        <div class="utm-meta">
+          <div><small>CAMPAIGN</small><b id="reportCampaign">shorts_ep12</b></div>
+          <div><small>CONTENT</small><b id="reportContent">범퍼긁힘_3초훅</b></div>
+          <div><small>접수 시각</small><b id="reportTime">10:12</b></div>
+          <div><small>유입 채널</small><b id="reportChannel">유튜브 쇼츠</b></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="chart-note">영상별 링크에 <span class="mono">?utm_source=…</span>만 붙이면, 어느 영상이 실제 견적 문의로 이어졌는지 이 표에 자동으로 쌓입니다. (숫자는 데모 예시)</div>
+      </div>
+
+      <div class="admin-card">
+        <h4>사장님 화면 <span>관리자 미리보기</span></h4>
+        <div class="kv"><span>차종</span><b id="aCar">—</b></div>
+        <div class="kv"><span>부위</span><b id="aPart">—</b></div>
+        <div class="kv"><span>사진</span><b id="aPhoto">0장</b></div>
+        <div class="kv"><span>예약 희망</span><b id="aDate">—</b></div>
+        <div class="kv"><span>연락처</span><b id="aPhone">—</b></div>
+        <div class="reply-demo"><b>사장님이 하실 일</b>사진 3초 확인 → 카톡으로 항목별 금액 회신. 그게 전부입니다. (전화 응대 0분)</div>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn btn-line" id="resetBtn" type="button">데모 초기화</button>
+        <button class="btn btn-primary" id="closeBottom" type="button">확인</button>
+      </div>
+      <div class="sheet-foot">본 화면은 시연용 데모입니다. 실제 서비스에서는 카카오 알림톡 + 구글시트(또는 노션)에 자동 적재됩니다.</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── UTM ───────────────────────────────────────── */
+  var q = new URLSearchParams(location.search);
+  var CH_MAP = {
+    youtube_shorts:{label:"유튜브 쇼츠", color:"#ff8a1f"},
+    youtube_long:{label:"유튜브 롱폼", color:"#ff8a1f"},
+    instagram_reels:{label:"인스타 릴스", color:"#d6336c"},
+    tiktok:{label:"틱톡", color:"#212529"},
+    thread:{label:"스레드", color:"#343a40"},
+    naver_blog:{label:"네이버 블로그", color:"#03c75a"},
+    naver_clip:{label:"네이버 클립", color:"#03c75a"},
+    danggeun:{label:"당근", color:"#ff6f0f"},
+    direct:{label:"직접 유입", color:"#868e96"}
+  };
+  var utm = {
+    source: (q.get("utm_source") || "youtube_shorts").toLowerCase().slice(0,32),
+    campaign: (q.get("utm_campaign") || "shorts_ep12").slice(0,40),
+    content: (q.get("utm_content") || "범퍼긁힘_3초훅").slice(0,40),
+    medium: (q.get("utm_medium") || "social").slice(0,24)
+  };
+  function chLabel(s){ return (CH_MAP[s] && CH_MAP[s].label) || s; }
+  document.getElementById("utmChip").textContent = utm.source;
+  document.getElementById("reportSrc").textContent = utm.source;
+  document.getElementById("reportCampaign").textContent = utm.campaign;
+  document.getElementById("reportContent").textContent = utm.content;
+  document.getElementById("reportChannel").textContent = chLabel(utm.source);
+
+  /* ── 공통 유틸 ─────────────────────────────────── */
+  var $ = function(id){ return document.getElementById(id); };
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+  function scrollToSel(sel){
+    var el = document.querySelector(sel);
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 56;
+    window.scrollTo({top:y, behavior:"smooth"});
+  }
+  document.querySelectorAll("[data-scroll]").forEach(function(b){
+    b.addEventListener("click", function(){ scrollToSel(b.getAttribute("data-scroll")); });
+  });
+
+  /* ── 연식 옵션 ─────────────────────────────────── */
+  var ySel = $("carYear");
+  ySel.innerHTML = '<option value="">선택</option>';
+  for(var y = 2026; y >= 2002; y--){
+    var o = document.createElement("option");
+    o.value = String(y); o.textContent = y + "년";
+    ySel.appendChild(o);
+  }
+
+  /* ── 부위 선택 ─────────────────────────────────── */
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#partChips .chip"));
+  function toggleChip(btn){
+    var on = btn.getAttribute("aria-pressed") === "true";
+    btn.setAttribute("aria-pressed", on ? "false" : "true");
+  }
+  chips.forEach(function(c){ c.addEventListener("click", function(){ toggleChip(c); $("errPart").classList.remove("on"); }); });
+  function selectedParts(){
+    return chips.filter(function(c){ return c.getAttribute("aria-pressed") === "true"; })
+                .map(function(c){ return c.getAttribute("data-part"); });
+  }
+  function selectPart(name){
+    chips.forEach(function(c){
+      if(c.getAttribute("data-part") === name) c.setAttribute("aria-pressed", "true");
+    });
+  }
+  document.querySelectorAll("#guide .guide-row").forEach(function(row){
+    row.addEventListener("click", function(){
+      var p = row.getAttribute("data-part");
+      selectPart(p);
+      if(p === "앞 범퍼" || p === "뒤 범퍼") selectPart("도색만");
+      scrollToSel("#request");
+      setTimeout(function(){ $("carModel").focus(); }, 420);
+      toast(p + " 선택됨 · 차종을 입력해 주세요");
+    });
+  });
+
+  /* ── 날짜 ──────────────────────────────────────── */
+  function ymd(d){
+    var m = ("0" + (d.getMonth()+1)).slice(-2);
+    var dd = ("0" + d.getDate()).slice(-2);
+    return d.getFullYear() + "-" + m + "-" + dd;
+  }
+  var today = new Date();
+  var dEl = $("hopeDate");
+  dEl.min = ymd(today);
+  dEl.value = ymd(today);
+  document.querySelectorAll("#dateChips .chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#dateChips .chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      var d = new Date(today.getTime()), key = b.getAttribute("data-day");
+      if(key === "today"){ /* 그대로 */ }
+      else if(key === "tomorrow"){ d.setDate(d.getDate()+1); }
+      else if(key === "next"){ d.setDate(d.getDate()+7); }
+      else if(key === "sat"){
+        var delta = (6 - d.getDay() + 7) % 7;
+        d.setDate(d.getDate() + (delta === 0 ? 0 : delta));
+      }
+      dEl.value = ymd(d);
+    });
+  });
+
+  /* ── 연락처 자동 하이픈 ─────────────────────────── */
+  $("phone").addEventListener("input", function(e){
+    var v = e.target.value.replace(/[^0-9]/g, "").slice(0, 11);
+    if(v.length > 7) v = v.replace(/(\d{3})(\d{4})(\d+)/, "$1-$2-$3");
+    else if(v.length > 3) v = v.replace(/(\d{3})(\d+)/, "$1-$2");
+    e.target.value = v;
+  });
+
+  /* ── 사진 ──────────────────────────────────────── */
+  var photos = []; // {src, name}
+  var MAX = 6;
+  var thumbsEl = $("thumbs");
+  function renderThumbs(){
+    thumbsEl.innerHTML = "";
+    photos.forEach(function(p, i){
+      var d = document.createElement("div");
+      d.className = "thumb";
+      var img = document.createElement("img");
+      img.src = p.src; img.alt = "첨부 사진 " + (i+1);
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "x"; x.textContent = "✕";
+      x.setAttribute("aria-label", "사진 삭제");
+      x.addEventListener("click", function(){ photos.splice(i,1); renderThumbs(); });
+      d.appendChild(img); d.appendChild(x);
+      thumbsEl.appendChild(d);
+    });
+    $("photoN").textContent = String(photos.length);
+  }
+  function addFiles(files){
+    var list = Array.prototype.slice.call(files).filter(function(f){ return f.type.indexOf("image/") === 0; });
+    if(!list.length) return;
+    var room = MAX - photos.length;
+    if(room <= 0){ toast("사진은 최대 6장까지 첨부됩니다"); return; }
+    list.slice(0, room).forEach(function(f){
+      var r = new FileReader();
+      r.onload = function(ev){
+        photos.push({src:ev.target.result, name:f.name});
+        renderThumbs();
+      };
+      r.readAsDataURL(f);
+    });
+    if(list.length > room) toast("사진은 최대 6장까지 첨부됩니다");
+  }
+  $("fileInput").addEventListener("change", function(e){
+    addFiles(e.target.files);
+    e.target.value = "";
+  });
+  $("sampleBtn").addEventListener("click", function(){
+    var base = "assets/";
+    var samples = [
+      {src:base+"sample-bumper.jpg", name:"범퍼_긁힘.jpg"},
+      {src:base+"sample-door.jpg",   name:"도어_찌그러짐.jpg"}
+    ];
+    var added = 0;
+    samples.forEach(function(s){
+      if(photos.length >= MAX) return;
+      if(photos.some(function(p){ return p.name === s.name; })) return;
+      photos.push(s); added++;
+    });
+    renderThumbs();
+    if(added){
+      if(!selectedParts().length){ selectPart("앞 범퍼"); selectPart("도색만"); }
+      if(!$("carModel").value) $("carModel").value = "아반떼 CN7";
+      if(!$("symptom").value) $("symptom").value = "주차 중 기둥에 긁혔습니다. 도색이 벗겨지고 살짝 들어갔어요.";
+      toast("샘플 사진 " + added + "장을 첨부했습니다");
+    } else {
+      toast("샘플 사진이 이미 첨부되어 있습니다");
+    }
+  });
+
+  /* ── 제출 ──────────────────────────────────────── */
+  function fmtDate(v){
+    if(!v) return "미정";
+    var p = v.split("-");
+    if(p.length !== 3) return v;
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    var w = ["일","월","화","수","목","금","토"][d.getDay()];
+    return Number(p[1]) + "월 " + Number(p[2]) + "일(" + w + ")";
+  }
+  function fmtTime(d){
+    var h = d.getHours(), m = ("0" + d.getMinutes()).slice(-2);
+    var ap = h < 12 ? "오전" : "오후";
+    var hh = h % 12; if(hh === 0) hh = 12;
+    return ap + " " + hh + ":" + m;
+  }
+
+  var form = $("quoteForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var model = $("carModel").value.trim();
+    var parts = selectedParts();
+    var phone = $("phone").value.trim();
+    var ok = true;
+    if(!model){ $("errModel").classList.add("on"); ok = false; } else { $("errModel").classList.remove("on"); }
+    if(!parts.length){ $("errPart").classList.add("on"); ok = false; } else { $("errPart").classList.remove("on"); }
+    if(phone.replace(/[^0-9]/g,"").length < 10){ $("errDate").textContent = "연락처를 정확히 입력해 주세요."; $("errDate").classList.add("on"); ok = false; }
+    else if(!$("hopeDate").value){ $("errDate").textContent = "희망 날짜를 선택해 주세요."; $("errDate").classList.add("on"); ok = false; }
+    else { $("errDate").classList.remove("on"); }
+    if(!ok){
+      var firstErr = document.querySelector(".err.on");
+      if(firstErr){ var y = firstErr.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo({top:y, behavior:"smooth"}); }
+      return;
+    }
+
+    var year = $("carYear").value;
+    var ins = $("insurance").value;
+    var sym = $("symptom").value.trim() || "사진 참고";
+    var when = fmtDate($("hopeDate").value) + " " + $("hopeTime").value;
+    var now = new Date();
+
+    /* 카톡 말풍선 */
+    var msg = document.createElement("div");
+    msg.innerHTML =
+      '<span class="ttl">📷 사진 견적 요청</span>' +
+      '<div class="row"><span>차종</span><span></span></div>' +
+      '<div class="row"><span>부위</span><span></span></div>' +
+      '<div class="row"><span>증상</span><span></span></div>' +
+      '<div class="row"><span>예약</span><span></span></div>' +
+      '<div class="row"><span>연락처</span><span></span></div>' +
+      '<div class="divider"></div>' +
+      '<div class="row"><span>유입</span><span></span></div>';
+    var rows = msg.querySelectorAll(".row");
+    rows[0].lastChild.textContent = model + (year ? " (" + year + "년)" : "") + (ins !== "미정" ? " · " + ins : "");
+    rows[1].lastChild.textContent = parts.join(", ");
+    rows[2].lastChild.textContent = sym;
+    rows[3].lastChild.textContent = when;
+    rows[4].lastChild.textContent = phone + ($("name").value.trim() ? " · " + $("name").value.trim() : "");
+    rows[5].lastChild.textContent = utm.source + " / " + utm.campaign;
+    if(photos.length){
+      var ph = document.createElement("div");
+      ph.className = "k-photos";
+      photos.slice(0,3).forEach(function(p){
+        var im = document.createElement("img"); im.src = p.src; im.alt = "첨부 사진"; ph.appendChild(im);
+      });
+      msg.appendChild(ph);
+      var cnt = document.createElement("div");
+      cnt.style.cssText = "font-size:10.5px;color:#7b8794;margin-top:5px";
+      cnt.textContent = "사진 " + photos.length + "장 첨부";
+      msg.appendChild(cnt);
+    }
+    var box = $("kakaoMsg");
+    box.innerHTML = ""; box.appendChild(msg);
+
+    $("kTime").textContent = "오늘 " + fmtTime(now) + " · 자동 알림";
+    $("reportTime").textContent = fmtTime(now).replace("오전 ","").replace("오후 ","");
+
+    /* 관리자 카드 */
+    $("aCar").textContent = model + (year ? " (" + year + "년)" : "");
+    $("aPart").textContent = parts.join(", ");
+    $("aPhoto").textContent = photos.length + "장";
+    $("aDate").textContent = when;
+    $("aPhone").textContent = phone;
+
+    /* 유입 막대 */
+    var base = [
+      {k:"youtube_shorts", v:12},
+      {k:"instagram_reels", v:7},
+      {k:"tiktok", v:4},
+      {k:"thread", v:2},
+      {k:"naver_blog", v:3}
+    ];
+    if(!base.some(function(b){ return b.k === utm.source; })) base.push({k:utm.source, v:0});
+    base.forEach(function(b){ if(b.k === utm.source) b.v += 1; });
+    base.sort(function(a,b){ return b.v - a.v; });
+    var max = base[0].v;
+    $("bars").innerHTML = base.slice(0,5).map(function(b){
+      var w = Math.max(6, Math.round(b.v / max * 100));
+      var hot = b.k === utm.source ? " hot" : "";
+      return '<div class="bar-row'+hot+'"><div class="nm">'+chLabel(b.k)+'</div>'+
+             '<div class="tr"><i style="width:'+w+'%"></i></div>'+
+             '<div class="vv">'+b.v+'</div></div>';
+    }).join("");
+
+    /* 열기 */
+    var ov = $("overlay");
+    ov.classList.add("on");
+    ov.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  });
+
+  /* ── 닫기/초기화 ───────────────────────────────── */
+  function closeOverlay(){
+    $("overlay").classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  $("closeTop").addEventListener("click", closeOverlay);
+  $("closeBottom").addEventListener("click", closeOverlay);
+  $("overlay").addEventListener("click", function(e){ if(e.target === $("overlay")) closeOverlay(); });
+
+  $("resetBtn").addEventListener("click", function(){
+    photos = []; renderThumbs();
+    form.reset();
+    chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+    document.querySelectorAll("#dateChips .chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    $("hopeDate").value = ymd(new Date());
+    $("hopeTime").value = "오전(09~12시)";
+    document.querySelectorAll(".err").forEach(function(el){ el.classList.remove("on"); });
+    closeOverlay();
+    scrollToSel("#request");
+    toast("데모를 초기화했습니다");
+  });
+
+  /* ESC */
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeOverlay(); });
+
+  /* 진입 애니메이션(가벼움) */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.style.opacity = 1; en.target.style.transform = "none"; io.unobserve(en.target); } });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll("section .wrap, footer .wrap").forEach(function(el){
+    if(!io) return;
+    el.style.opacity = 0; el.style.transform = "translateY(10px)";
+    el.style.transition = "opacity .5s ease, transform .5s ease";
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
