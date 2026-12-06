@@ -167,7 +167,7 @@
     text-transform:uppercase;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;
   }
   .jhead{
-    display:flex;align-items:center;gap:30px;margin-top:20px;
+    display:flex;align-items:center;gap:30px;margin-top:14px;
     padding:18px 30px 18px 24px;border-radius:20px;
     background:linear-gradient(100deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
     border:1px solid rgba(255,255,255,.09);
@@ -214,12 +214,17 @@
   .lab .dd{font-size:17.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 
   .jmsg{
-    position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:16px;
-    padding:22px 0 6px;border-top:1px solid var(--line-soft);
-    font-size:32px;font-weight:800;letter-spacing:-.025em;color:#EAF4F0;
+    position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:14px 0 4px;border-top:1px solid var(--line-soft);flex-wrap:wrap;
+    font-size:30px;font-weight:800;letter-spacing:-.025em;color:#EAF4F0;
   }
   .jmsg .a{color:var(--mint)}
   .jmsg b{color:#fff}
+  .jmsg .jq{
+    flex-basis:100%;margin-top:2px;text-align:center;
+    font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--muted);
+  }
+  .jmsg .jq b{color:#CFE6DD}
   .replay{
     position:absolute;right:0;top:50%;transform:translateY(-50%);
     display:inline-flex;align-items:center;gap:8px;
@@ -253,24 +258,24 @@
   @keyframes jbWire{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
 
   /* ---------- S3 problem ---------- */
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:22px}
   .col{display:flex;flex-direction:column;min-width:0}
   .col .head{display:flex;align-items:center;gap:14px;font-size:23px;font-weight:800;letter-spacing:.02em}
   .col .head .tx{min-width:0;overflow-wrap:break-word}
   .dot{width:12px;height:12px;border-radius:50%;flex:none}
   .dot.bad{background:#FF7A7A;box-shadow:0 0 0 5px rgba(255,122,122,.12)}
   .dot.good{background:var(--mint);box-shadow:0 0 0 5px rgba(61,224,174,.14)}
-  .flowline{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+  .flowline{margin-top:20px;display:flex;flex-direction:column;gap:9px}
   .step-row{
     display:flex;align-items:center;gap:0;font-size:24px;color:#C6D4E5;
     background:rgba(255,255,255,.045);border:1px solid var(--line-soft);
-    border-radius:14px;padding:14px 20px;
+    border-radius:14px;padding:12px 20px;
   }
   .step-row .n{font-size:16px;font-weight:800;color:var(--muted-2);width:34px;flex:none;text-align:left}
   .step-row .tx{flex:1;min-width:0;overflow-wrap:break-word;word-break:keep-all;line-height:1.4}
   .step-row em{font-style:normal;color:#FF9C9C;font-weight:700}
   .step-row.ok em{color:var(--mint)}
-  .col .verdict{margin-top:18px;font-size:21px;line-height:1.5;color:var(--muted)}
+  .col .verdict{margin-top:14px;font-size:21px;line-height:1.5;color:var(--muted)}
   .col .verdict b{color:#E7EFF8}
   .vs{
     position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);
@@ -309,7 +314,7 @@
   .callout b{color:var(--amber)}
 
   /* ---------- S5 vibe ---------- */
-  .s4-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;margin-top:24px;align-items:start}
+  .s4-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;margin-top:16px;align-items:start}
   .pipe{display:flex;flex-direction:column;gap:11px;margin-top:4px}
   .pipe .row{
     display:flex;gap:16px;align-items:flex-start;
@@ -364,6 +369,96 @@
   .window.compact .result{padding:12px 15px;margin-top:11px}
   .window.compact .result .val{font-size:17px}
   .window.compact .result .sub{font-size:11.5px}
+
+  /* ---------- S6 case cards ---------- */
+  .case-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;margin-top:24px;align-items:start}
+  .case-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .case-card{
+    border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.026));
+    padding:20px 22px 18px;min-width:0;
+  }
+  .case-h{display:flex;align-items:center;gap:12px}
+  .case-num{
+    font-size:14px;font-weight:800;color:#06131F;background:var(--mint);
+    border-radius:7px;padding:3px 9px;flex:none;letter-spacing:.04em;
+  }
+  .case-t{font-size:24px;font-weight:800;letter-spacing:-.02em;min-width:0;line-height:1.25}
+  .case-url{
+    margin-top:9px;display:inline-block;
+    font-family:ui-monospace,Menlo,monospace;font-size:14.5px;letter-spacing:0;
+    color:var(--mint);background:rgba(61,224,174,.10);border:1px solid rgba(61,224,174,.28);
+    border-radius:7px;padding:5px 10px;
+  }
+  .case-d{margin-top:10px;font-size:19px;line-height:1.5;color:#BCCBDB}
+  .case-d b{color:#EFF6FC;font-weight:700}
+  .case-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .case-chips span{
+    font-size:14.5px;font-weight:700;color:#D8E6F5;
+    background:rgba(255,255,255,.08);border:1px solid var(--line-soft);
+    border-radius:999px;padding:5px 11px;
+  }
+  .case-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .case-metrics.four{grid-template-columns:repeat(4,1fr)}
+  .statement.tight{padding:16px 24px;font-size:23px}
+  .statement.tight span{font-size:17px;margin-top:6px}
+  .cm{border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.04);padding:12px 12px 11px;min-width:0}
+  .cm .v{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--mint);line-height:1}
+  .cm .v small{font-size:14px;margin-left:2px;color:#9ADFCB;font-weight:700}
+  .cm .l{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.35}
+
+  /* ---------- S5 matrix metaphor card ---------- */
+  .s4-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .mx{
+    position:relative;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(61,224,174,.30);background:#03100C;
+    box-shadow:0 26px 54px rgba(0,0,0,.5), 0 0 0 1px rgba(61,224,174,.06) inset;
+  }
+  .mx-media{position:relative;height:176px;overflow:hidden}
+  .mx-media img,.mx-media video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .mx-media img{filter:saturate(.92) brightness(.94)}
+  .mx-video{z-index:1}
+  .mx-media::after{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(3,16,12,.62) 0%,transparent 26%,transparent 58%,rgba(3,16,12,.86) 100%),
+      repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px);
+  }
+  .mx-top{
+    position:absolute;left:18px;right:18px;top:14px;z-index:3;
+    display:flex;align-items:center;gap:10px;
+  }
+  .mx-top .k{
+    font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:800;letter-spacing:.24em;
+    color:#B9F5E2;padding:3px 9px;border:1px solid rgba(61,224,174,.5);border-radius:6px;
+    background:rgba(4,24,18,.55);
+  }
+  .mx-top .k2{font-size:16px;font-weight:700;color:#DCF3EA;letter-spacing:-.01em}
+  .mx-sub{
+    position:absolute;left:0;right:0;bottom:12px;z-index:3;text-align:center;
+    font-size:16px;font-weight:600;color:#EAF8F2;
+    text-shadow:0 2px 10px rgba(0,0,0,.9);
+  }
+  .mx-sub span{color:var(--mint)}
+  .mx-body{padding:11px 18px 12px;background:linear-gradient(180deg,rgba(61,224,174,.10),rgba(61,224,174,.02))}
+  .mx-line{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.28;color:#F0FAF6}
+  .mx-line b{color:var(--mint)}
+  .mx-note{margin-top:6px;font-size:17px;font-weight:600;color:#A8CCC1;letter-spacing:-.005em}
+  .mx-note em{font-style:normal;color:#FF8F8F;font-weight:800}
+  .mx-note i{font-style:normal;color:var(--mint);font-weight:800}
+
+  /* ---------- S3 / statement ---------- */
+  .key-say{
+    margin-top:18px;padding:18px 26px;border-radius:18px;
+    background:linear-gradient(96deg,rgba(61,224,174,.15),rgba(61,224,174,.03));
+    border:1px solid rgba(61,224,174,.34);
+  }
+  .key-say .a{font-size:27px;font-weight:800;letter-spacing:-.025em;color:#F2FBF7;line-height:1.34}
+  .key-say .a b{color:var(--mint)}
+  .key-say .b{margin-top:7px;font-size:20px;color:#A9C6BC;font-weight:600;line-height:1.42}
+  .key-say .b em{font-style:normal;color:#E6F3EE;font-weight:700}
 
   /* ---------- S6/S7 demo ---------- */
   .demo-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:6px;flex-wrap:wrap}
@@ -533,6 +628,7 @@
   @media (prefers-reduced-motion:reduce){
     .jobs.playing .jb-quote,.jobs.playing .lab,.jobs.playing .jmsg,
     .jobs.playing .stop .core,.jobs.playing .wire-path{animation:none!important}
+    .mx-video{display:none!important}
   }
 
   /* ---------- print / PDF ---------- */
@@ -555,6 +651,8 @@
     .jobs .wire-path{animation:none!important;stroke-dashoffset:0!important}
     .replay{display:none!important}
     .rotate-hint{display:none!important}
+    .mx-video{display:none!important}
+    .mx-media img{display:block!important}
   }
   @media (max-width:900px){
     .ui.hint{display:none}
@@ -651,6 +749,7 @@
     <div class="jmsg">
       <span class="a">점에서 선으로</span>
       <span>— 이어지는 순간, 비로소 하나의 <b>자동화 파이프라인</b></span>
+      <span class="jq">그런데 내 업무는, 아직 어디에 멈춰 있을까요?</span>
       <button class="replay" id="replay" type="button">↺ 다시 재생</button>
     </div>
   </section>
@@ -661,7 +760,7 @@
       <div class="tag"><span class="num">03</span> 문제 제기</div>
       <div class="clock">0:45 – 1:55</div>
     </div>
-    <h2>왜 다들 AI를 쓰는데,<br>내 퇴근은 <span class="accent-a">안 빨라질까?</span></h2>
+    <h2 style="font-size:60px">왜 다들 AI를 쓰는데,<br>내 퇴근은 <span class="accent-a">안 빨라질까?</span></h2>
 
     <div class="two">
       <div class="col">
@@ -688,10 +787,9 @@
       <div class="vs">VS</div>
     </div>
 
-    <div class="bottom-line">
-      <span>차이는 도구가 아니라 <b>구조</b>입니다.</span>
-      <span style="color:var(--muted-2)">·</span>
-      <span>오늘은 그 구조를 <b>3단</b>으로 보여드립니다.</span>
+    <div class="key-say">
+      <div class="a">업무를 <b>점</b>으로 하고 있어서 그렇습니다.</div>
+      <div class="b"><em>선으로 이어질 때</em> — 즉 <em>자동화될 때</em> — 효율이 극대화됩니다. 차이는 도구가 아니라 <b style="color:var(--mint)">구조</b>입니다.</div>
     </div>
   </section>
 
@@ -746,7 +844,7 @@
   <section class="slide" aria-label="바이브코딩 개념">
     <div class="topbar">
       <div class="tag"><span class="num">05</span> 바이브코딩</div>
-      <div class="clock">3:05 – 4:10</div>
+      <div class="clock">3:05 – 4:25</div>
     </div>
     <h2>코드 몰라도, <span class="accent-b">말로 만드는</span> 내 업무 툴</h2>
 
@@ -762,159 +860,143 @@
           <div class="no"><span>배우지 않는 것</span>프로그래밍 문법·프레임워크 암기</div>
           <div class="yes"><span>배우는 것</span>업무를 문장으로 정의하는 힘</div>
         </div>
+        <p class="s6-note" style="margin-top:12px">실력은 <b>‘코드’가 아니라 ‘질문의 정확도’</b>에서 갈립니다.</p>
       </div>
 
-      <div class="window">
-        <div class="bar"><i></i><i></i><i></i><div class="url">내업무툴.app / 견적서 계산기</div></div>
-        <div class="body">
-          <div class="t">수강생 첫 산출물 예시</div>
-          <div class="d">“견적 3개만 입력하면 총액과 마진이 바로 나오는 화면”</div>
-          <div class="field"><label>공급 단가 (원)</label><div class="input">1,200,000</div></div>
-          <div class="field"><label>수량 / 할인율</label><div class="input">3  /  7%</div></div>
-          <div class="result">
-            <div class="lab">RESULT</div>
-            <div class="val">최종 견적 3,348,000원</div>
-            <div class="sub">마진 22.4% · 협상 하한선 3,120,000원</div>
+      <div class="s4-right">
+        <div class="mx">
+          <div class="mx-media">
+            <img src="media/matrix-heli-poster.jpg" alt="녹색 네온 야경 위를 나는 헬기 조종석의 요원" width="1280" height="720">
+            <video class="mx-video" id="mxvideo" poster="media/matrix-heli-poster.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+              <source src="media/matrix-heli-loop.webm" type="video/webm">
+              <source src="media/matrix-heli-loop.mp4" type="video/mp4">
+            </video>
+            <div class="mx-top"><span class="k">SKILL</span><span class="k2">헬기 조종법 · 즉석 다운로드</span></div>
+            <div class="mx-sub">“조종할 줄 알아?” — <span>지금 내려받는 중</span></div>
+          </div>
+          <div class="mx-body">
+            <div class="mx-line"><b>헬기 조종법</b>, 다 외우지 않는다.<br>필요할 때 <b>바로 내려받아 운전</b>한다.</div>
+            <div class="mx-note">문법 암기 <em>X</em> → 필요할 때 <i>말로 요구해 바로 실행</i></div>
+          </div>
+        </div>
+
+        <div class="window compact">
+          <div class="bar"><i></i><i></i><i></i><div class="url">내업무툴.app / 견적서 계산기</div></div>
+          <div class="body">
+            <div class="t">수강생 첫 산출물 · 견적 계산기</div>
+            <div class="result">
+              <div class="lab">RESULT</div>
+              <div class="val">최종 견적 3,348,000원</div>
+              <div class="sub">마진 22.4% · 협상 하한선 3,120,000원</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="foot"><span>실력은 ‘코드’가 아니라 ‘질문의 정확도’에서 갈립니다.</span><span>05 / 10</span></div>
   </section>
 
-  <!-- ============ 6. 데모 1 ============ -->
-  <section class="slide" aria-label="실전 데모 1">
+  <!-- ============ 6. 실전 사례 ① 웹툴 ============ -->
+  <section class="slide" aria-label="실전 사례 1 웹툴">
     <div class="topbar">
-      <div class="tag"><span class="num">06</span> 실전 데모 ①</div>
-      <div class="clock">4:10 – 5:25</div>
+      <div class="tag"><span class="num">06</span> 실전 사례 ① · 이미 만들어 둔 웹툴</div>
+      <div class="clock">4:25 – 6:00</div>
     </div>
-    <div class="demo-top">
-      <h2 style="font-size:58px">문의·리드 <span class="accent">자동 분류 &amp; 알림 봇</span></h2>
-      <div class="metric">
-        <div class="m"><div class="v">2<small>시간</small></div><div class="l">하루 수작업 (40건 × 3분)</div></div>
-        <div class="m"><div class="v">8<small>분</small></div><div class="l">자동화 후 (확인만)</div></div>
-        <div class="m"><div class="v">40<small>시간</small></div><div class="l">월 회수 시간</div></div>
-      </div>
-    </div>
+    <h2 style="font-size:58px">말로 설명했더니, <span class="accent">반나절 만에 URL</span>이 됐습니다</h2>
 
-    <div class="pipe-h">
-      <div class="node">
-        <div class="h"><div class="ico">IN</div><div class="n">문의가 들어온다</div></div>
-        <div class="l">메일·폼·쇼핑몰 문의가 한 곳에 모입니다.</div>
-        <div class="chips"><span>Gmail</span><span>폼 응답</span><span>슬랙 DM</span></div>
-      </div>
-      <div class="link">→</div>
-      <div class="node">
-        <div class="h"><div class="ico">AI</div><div class="n">AI가 판단한다</div></div>
-        <div class="l">유형·긴급도·담당자를 정하고 3줄로 요약합니다.</div>
-        <div class="chips"><span>긴급</span><span>견적</span><span>제휴</span><span>기타</span></div>
-      </div>
-      <div class="link">→</div>
-      <div class="node">
-        <div class="h"><div class="ico">OUT</div><div class="n">자동으로 쌓인다</div></div>
-        <div class="l">노션 DB에 정리되고 담당자에게 알림이 갑니다.</div>
-        <div class="chips"><span>노션 DB</span><span>슬랙 알림</span><span>회신 초안</span></div>
-      </div>
-    </div>
-
-    <div class="outgrid">
-      <div class="out"><b>BEFORE</b>아침마다 메일함을 훑고, 엑셀에 옮겨 적고, 누가 봤는지 묻는다</div>
-      <div class="out"><b>AFTER</b>밤새 정리된 표를 열고, 꼭 봐야 할 3건만 확인한다</div>
-      <div class="out"><b>POINT</b>새 문의 유형이 생기면 <span class="accent">분류 기준 한 줄만</span> 추가하면 끝</div>
-    </div>
-
-    <div class="scope">입력이 <b>‘메시지’</b>인 업무는 전부 같은 구조로 풀립니다 — 쇼핑몰 문의 · 강의 신청 · 협업 제안 · 채용 지원서</div>
-
-    <div class="demo-foot">
-      <span class="q">라이브 데모</span>
-      <span>지금 화면에 메일 한 통을 넣겠습니다. 노션에 줄이 생기고, 슬랙에 알림이 오는지 같이 보시죠.</span>
-    </div>
-  </section>
-
-  <!-- ============ 7. 데모 2 ============ -->
-  <section class="slide" aria-label="실전 데모 2">
-    <div class="topbar">
-      <div class="tag"><span class="num">07</span> 실전 데모 ②</div>
-      <div class="clock">5:25 – 6:35</div>
-    </div>
-    <h2 style="font-size:58px">10분 만에 만드는 <span class="accent">업무용 대시보드·진단기</span></h2>
-
-    <div class="s6-grid">
-      <div>
-        <div class="steps4">
-          <div class="st"><div class="no">1</div><div><div class="tt">무엇을 보여줄지 3줄로 정의</div><div class="ss">“방문자가 3개만 입력하면 결과 카드가 나온다”</div></div></div>
-          <div class="st"><div class="no">2</div><div><div class="tt">AI에게 화면을 요청</div><div class="ss">입력 항목·결과 문구·버튼 동작을 말로 지정</div></div></div>
-          <div class="st"><div class="no">3</div><div><div class="tt">데이터·조건을 붙이기</div><div class="ss">표 한 장, 조건 몇 줄이면 계산 로직이 됩니다</div></div></div>
-          <div class="st"><div class="no">4</div><div><div class="tt">링크로 공유</div><div class="ss">팀·고객에게 URL 하나로 전달, 수정은 계속 가능</div></div></div>
+    <div class="case-grid">
+      <div class="case-col">
+        <div class="case-card">
+          <div class="case-h"><span class="case-num">01</span><span class="case-t">AI 지원사업 자격 진단기</span></div>
+          <div class="case-url">bodyagereset.co.kr/grant</div>
+          <div class="case-d">업종·지역·업력·직원 수·매출 <b>다섯 개만</b> 고르면, 자격 게이트를 통과한 사업만 카드로 남습니다. 공고는 매일 07:00에 자동 갱신.</div>
+          <div class="case-chips"><span>회원가입 0</span><span>사업자번호 안 받음</span><span>결과 메일까지</span></div>
         </div>
-        <p class="s6-note">결과물은 <b>“문서”가 아니라 “작동하는 링크”</b>입니다. 이게 교육의 차이를 만듭니다.</p>
+        <div class="case-card">
+          <div class="case-h"><span class="case-num">02</span><span class="case-t">강의·서비스 웹 포트폴리오</span></div>
+          <div class="case-url">bodyagereset.co.kr/pagoda</div>
+          <div class="case-d">8장 발표 자료에 <b>프롬프트 원클릭 복사</b>와 실습 화면까지 한 페이지에. 면접장에서 URL 하나만 열면 그대로 시연됩니다.</div>
+          <div class="case-chips"><span>종이 자료 0</span><span>수정은 다시 말로</span></div>
+        </div>
       </div>
 
-      <div class="window compact">
-        <div class="bar"><i></i><i></i><i></i><div class="url">연산스타.kr / grant · 지원금 1분 진단</div></div>
-        <div class="body">
-          <div class="t">사업자 지원금 1분 진단기</div>
-          <div class="d">실제 운영 중인 페이지의 구조를 그대로 시연합니다</div>
-          <div class="field"><label>업종 / 직원 수</label><div class="input">제조업 · 8명</div></div>
-          <div class="field"><label>연 매출 구간</label><div class="input">120억 이하</div></div>
-          <div class="field"><label>올해 받은 지원금</label><div class="input">없음</div></div>
-          <div class="result">
-            <div class="lab">진단 결과</div>
-            <div class="val">가능한 사업 3건 · 최대 5,000만 원</div>
-            <div class="sub">혁신바우처 중대재해예방 · 수출바우처 · 지자체 운전자금</div>
+      <div class="case-col">
+        <div class="window compact">
+          <div class="bar"><i></i><i></i><i></i><div class="url">bodyagereset.co.kr / grant</div></div>
+          <div class="body">
+            <div class="t">정부지원사업 자격 1분 진단</div>
+            <div class="d">지금 실제로 운영 중인 페이지 그대로입니다</div>
+            <div class="field"><label>업종 / 지역</label><div class="input">제조업 · 부산</div></div>
+            <div class="result">
+              <div class="lab">진단 결과 · 자격 게이트 통과</div>
+              <div class="val">A 중소기업 혁신바우처 · 최대 5,000만 원</div>
+              <div class="sub">B 스마트공장 · C 소상공인은 이번 조건 제외(사유 표시)</div>
+            </div>
           </div>
         </div>
+        <div class="case-metrics">
+          <div class="cm"><div class="v">10<small>분</small></div><div class="l">아이디어를 문장 3줄로</div></div>
+          <div class="cm"><div class="v">반나절</div><div class="l">첫 화면 → 실제 URL</div></div>
+          <div class="cm"><div class="v">0<small>명</small></div><div class="l">개발자·설치·계정</div></div>        </div>
       </div>
     </div>
 
-    <div class="foot"><span>수강생이 수업을 나가면서 갖는 것 — “내 업무 페이지” 링크 하나</span><span>07 / 10</span></div>
+    <div class="statement tight" style="margin-top:14px">
+      문서 대신 <b>링크</b>, 캡처 대신 <b>URL</b> — 둘 다 그날 말로 만들었고, <b>지금도 인터넷에서 돌아갑니다.</b>
+      <span>4주 뒤 여러분 손에도 같은 형태의 링크 하나가 남습니다.</span>
+    </div>
   </section>
 
-  <!-- ============ 8. 실전 사례 3 ============ -->
-  <section class="slide" aria-label="실전 사례 3">
+  <!-- ============ 7. 실전 사례 ② 쇼츠 자동화 ============ -->
+  <section class="slide" aria-label="실전 사례 2 쇼츠 자동화">
     <div class="topbar">
-      <div class="tag"><span class="num">08</span> 실전 사례 ③ · 실제 운영 중</div>
-      <div class="clock">6:35 – 7:40</div>
+      <div class="tag"><span class="num">07</span> 실전 사례 ② · 매일 무인으로 도는 채널</div>
+      <div class="clock">6:00 – 7:40</div>
     </div>
     <h2 style="font-size:56px">기획 AI가 쓰고, <span class="accent">실행 AI가 올립니다</span></h2>
 
-    <div class="pipe-h" style="margin-top:30px">
+    <div class="pipe-h" style="margin-top:26px">
       <div class="node">
         <div class="h"><div class="ico">AI</div><div class="n">기획 AI — 매일 10:00</div></div>
-        <div class="l">정해진 포맷으로 대본을 쓰고, 노션 ‘대본 창고’에 올립니다.</div>
-        <div class="chips"><span>ChatGPT 봇</span><span>주제 기획</span><span>대본·콘티</span></div>
+        <div class="l">정해진 포맷으로 대본을 쓰고, 컷을 나눠 노션 ‘대본 창고’에 올립니다.</div>
+        <div class="chips"><span>주제 기획</span><span>대본·콘티</span></div>
       </div>
       <div class="link">→</div>
       <div class="node">
         <div class="h"><div class="ico" style="background:var(--blue)">DB</div><div class="n">노션 DB — 제작 대기</div></div>
-        <div class="l">대본·컷·자막·상태가 한 표에서 관리됩니다.</div>
+        <div class="l">대본·컷·자막·상태가 한 표에서 관리됩니다. 사람은 여기서 훑기만.</div>
         <div class="chips"><span>제작대기</span><span>검수중</span><span>업로드완료</span></div>
       </div>
       <div class="link">→</div>
       <div class="node">
         <div class="h"><div class="ico" style="background:var(--amber)">RUN</div><div class="n">실행 AI — 매일 19:00</div></div>
-        <div class="l">대기 상태를 감지해 영상 제작·검수 후, 다음 날 업로드를 예약합니다.</div>
-        <div class="chips"><span>영상 제작</span><span>자동 검수</span><span>예약 업로드</span></div>
+        <div class="l">대기 상태를 집어 컷 이미지·음성·자막을 합성하고, 검수 후 다음 날 업로드를 예약합니다.</div>
+        <div class="chips"><span>컷 이미지</span><span>음성·자막</span><span>예약 업로드</span></div>
       </div>
     </div>
 
     <div class="tl">
       <div class="t"><span class="h">10:00</span><span class="d">기획 AI가 대본을 올린다</span></div>
       <div class="t"><span class="h">19:00</span><span class="d">실행 AI가 만들고 검수한다</span></div>
-      <div class="t"><span class="h">07:00</span><span class="d">채널에 자동으로 공개된다</span></div>
+      <div class="t"><span class="h">08:00</span><span class="d">채널에 자동으로 공개된다</span></div>
     </div>
 
-    <div class="statement">
-      책으로만 배운 자동화가 아닙니다. <b>지금 이 순간에도 매일 실제 채널이 돌아가고 있습니다.</b>
-      <span>사람이 하는 일은 대본 검토 20분 · 추가 도구 비용 0원(무료 크레딧과 기본 기능 조합)</span>
+    <div class="case-metrics four" style="margin-top:16px">
+      <div class="cm"><div class="v">13<small>일</small></div><div class="l">13편 · 하루 한 편씩</div></div>
+      <div class="cm"><div class="v">1,324<small>회</small></div><div class="l">최고 조회 · EP.11</div></div>
+      <div class="cm"><div class="v">1:07</div><div class="l">평균 시청 129%</div></div>
+      <div class="cm"><div class="v">≈0<small>원</small></div><div class="l">무료 크레딧 조합</div></div>
+    </div>
+
+    <div class="statement" style="margin-top:14px">
+      책으로 배운 자동화가 아닙니다. <b>지금 이 순간에도 매일 돌아가고 있습니다.</b>
+      <span>사람이 하는 일은 대본 검토 20분 — 나머지는 기계가 반복합니다.</span>
     </div>
   </section>
 
   <!-- ============ 9. 로드맵 ============ -->
   <section class="slide" aria-label="4주 로드맵">
     <div class="topbar">
-      <div class="tag"><span class="num">09</span> 4주 로드맵</div>
+      <div class="tag"><span class="num">08</span> 4주 로드맵</div>
       <div class="clock">7:40 – 8:50</div>
     </div>
     <h2 style="font-size:58px">4주 뒤, <span class="accent">내 손에 남는 것</span></h2>
@@ -954,7 +1036,7 @@
   <!-- ============ 10. 마무리 ============ -->
   <section class="slide s8" aria-label="마무리">
     <div class="topbar">
-      <div class="tag"><span class="num">10</span> 마무리</div>
+      <div class="tag"><span class="num">09</span> 마무리</div>
       <div class="clock">8:50 – 10:00</div>
     </div>
     <h2 style="font-size:60px">수업이 끝나면,<br><span class="accent">손에 남는 3가지</span></h2>
@@ -991,7 +1073,7 @@
   <button id="prev" aria-label="이전 슬라이드">←</button>
   <button id="next" aria-label="다음 슬라이드">→</button>
 </div>
-<div class="ui counter" id="counter"><b>1</b> / 10</div>
+<div class="ui counter" id="counter"><b>1</b> / 9</div>
 <div class="rotate-hint">↻ 가로로 돌리면 슬라이드를 크게 볼 수 있습니다</div>
 
 <script>
