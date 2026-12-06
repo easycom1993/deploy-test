@@ -1056,7 +1056,8 @@
     if (de.clientWidth) w = Math.min(w, de.clientWidth);
     if (de.clientHeight) h = Math.min(h, de.clientHeight);
     var vv = window.visualViewport;
-    if (vv){ w = Math.min(w, vv.width); h = Math.min(h, vv.height); }
+    // 핀치 줌 중에는 시각 뷰포트가 좁아진다 — 그때는 다시 맞추지 않고 레이아웃 뷰포트 기준을 유지한다
+    if (vv && (!vv.scale || vv.scale <= 1.01)){ w = Math.min(w, vv.width); h = Math.min(h, vv.height); }
     return { w: Math.max(w, 1), h: Math.max(h, 1) };
   }
   function fit(){
