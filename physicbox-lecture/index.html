@@ -519,6 +519,15 @@
   }
   .ui.progress{left:0;top:0;height:3px;width:100%;background:transparent}
   .ui.progress i{display:block;height:3px;width:10%;background:linear-gradient(90deg,var(--mint),var(--blue));transition:width .42s ease}
+  .rotate-hint{
+    display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;
+    font-size:13px;letter-spacing:.02em;color:#B7C7D9;
+    background:rgba(8,20,38,.82);border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;padding:9px 16px;white-space:nowrap;
+  }
+  @media (max-width:900px) and (orientation:portrait){
+    .rotate-hint{display:block}
+  }
   body.idle .ui.nav,body.idle .ui.hint{opacity:.18}
 
   @media (prefers-reduced-motion:reduce){
@@ -545,6 +554,7 @@
     .jobs .jb-quote,.jobs .lab,.jobs .stop .core,.jobs .jmsg{animation:none!important;opacity:1!important;transform:none!important}
     .jobs .wire-path{animation:none!important;stroke-dashoffset:0!important}
     .replay{display:none!important}
+    .rotate-hint{display:none!important}
   }
   @media (max-width:900px){
     .ui.hint{display:none}
@@ -982,6 +992,7 @@
   <button id="next" aria-label="다음 슬라이드">→</button>
 </div>
 <div class="ui counter" id="counter"><b>1</b> / 10</div>
+<div class="rotate-hint">↻ 가로로 돌리면 슬라이드를 크게 볼 수 있습니다</div>
 
 <script>
 (function(){
