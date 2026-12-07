@@ -1228,6 +1228,12 @@
   var h = parseInt((location.hash || '').replace('#',''), 10);
   if (h >= 1 && h <= total) i = h - 1;
   render();
+
+  // 이미 열린 화면에서 주소 끝 번호를 바꿔도 그 장으로 이동
+  window.addEventListener('hashchange', function(){
+    var t = parseInt((location.hash || '').replace('#',''), 10);
+    if (t >= 1 && t <= total && t - 1 !== i){ i = t - 1; render(); }
+  });
 })();
 </script>
 </body>
