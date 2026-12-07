@@ -460,7 +460,13 @@
     margin-left:auto;flex:none;font-size:13.5px;font-weight:800;color:#fff;
     background:#2F6FDE;border-radius:8px;padding:8px 12px;letter-spacing:.01em;
     box-shadow:0 6px 16px rgba(47,111,222,.35);
+    -webkit-appearance:none;appearance:none;border:0;font-family:inherit;cursor:pointer;
+    transition:background .16s,transform .12s;
   }
+  .pg-modal .hd .copy:hover{background:#3C7BEE;transform:translateY(-1px)}
+  .pg-modal .hd .copy:active{transform:translateY(0)}
+  .pg-modal .hd .copy:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .pg-modal .ft .toast[hidden]{display:none}
   .pg-modal .bd{padding:14px 17px 6px}
   .pf{display:flex;gap:9px;font-size:16.5px;line-height:1.45;color:#C8D7E8;margin-bottom:8px;letter-spacing:-.012em}
   .pf .n{
@@ -695,6 +701,91 @@
   @media (max-width:900px){
     .ui.hint{display:none}
   }
+
+  /* ---------- S5 · 4칸 프롬프트 원문 모달 ---------- */
+  .pbm{
+    position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;
+    padding:3vh 3vw;background:rgba(3,8,16,.82);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .pbm.open{display:flex}
+  .pbm-card{
+    width:min(1180px,96vw);max-height:94vh;display:flex;flex-direction:column;
+    border-radius:20px;overflow:hidden;border:1px solid rgba(123,167,255,.32);
+    background:linear-gradient(180deg,#0E2340,#081426);
+    box-shadow:0 40px 110px rgba(0,0,0,.72);animation:pbmIn .22s ease;
+  }
+  @keyframes pbmIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.pbm-card{animation:none}}
+  .pbm-hd{
+    flex:none;display:flex;align-items:flex-start;gap:18px;padding:20px 26px;
+    background:rgba(255,255,255,.05);border-bottom:1px solid var(--line-soft);
+  }
+  .pbm-ttl{font-size:26px;font-weight:800;letter-spacing:-.02em;color:#F4F9FF;line-height:1.25}
+  .pbm-ttl span{display:block;margin-top:7px;font-size:15px;font-weight:600;color:#93A9C0;letter-spacing:0}
+  .pbm-x{
+    margin-left:auto;flex:none;-webkit-appearance:none;appearance:none;cursor:pointer;font-family:inherit;
+    font-size:15px;font-weight:800;color:#DCE9F8;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:11px 16px;white-space:nowrap;
+    transition:background .16s,color .16s;
+  }
+  .pbm-x:hover{background:rgba(255,255,255,.18);color:#fff}
+  .pbm-x:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .pbm-bd{flex:1;min-height:0;overflow:auto;padding:22px 24px 6px}
+  .pbm-lead{
+    font-size:16px;font-weight:700;line-height:1.5;color:#9DBBDE;letter-spacing:-.01em;
+    padding:0 4px 12px;
+  }
+  .pbm-row{
+    display:flex;gap:13px;font-size:19px;line-height:1.52;color:#CBDAEA;letter-spacing:-.012em;
+    padding:11px 14px;border-radius:12px;
+  }
+  .pbm-row + .pbm-row{margin-top:6px}
+  .pbm-row:nth-child(even){background:rgba(255,255,255,.035)}
+  .pbm-row .n{
+    flex:none;width:26px;height:26px;border-radius:8px;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;color:#06131F;background:var(--blue);
+  }
+  .pbm-row b{color:#EFF7FF;font-weight:800}
+  .pbm-ck{
+    margin:14px 4px 6px;padding:13px 16px;border-radius:12px;
+    background:rgba(61,224,174,.1);border:1px solid rgba(61,224,174,.3);
+    font-size:18px;line-height:1.45;color:#CFEFE6;letter-spacing:-.012em;
+  }
+  .pbm-ck b{color:#8BF3D2;font-weight:800}
+  .pbm-ft{
+    flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    padding:18px 26px 20px;border-top:1px solid var(--line-soft);background:rgba(255,255,255,.03);
+  }
+  .pbm-btn{
+    -webkit-appearance:none;appearance:none;cursor:pointer;font-family:inherit;
+    font-size:16px;font-weight:800;letter-spacing:-.01em;border-radius:11px;padding:13px 20px;
+    display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;text-decoration:none;
+    transition:background .16s,transform .12s;
+  }
+  .pbm-btn.primary{color:#fff;background:#2F6FDE;box-shadow:0 8px 20px rgba(47,111,222,.35)}
+  .pbm-btn.primary:hover{background:#3C7BEE;transform:translateY(-1px)}
+  .pbm-btn.primary.ok{background:#1E8E6C;box-shadow:0 8px 20px rgba(30,142,108,.4)}
+  .pbm-btn.link{color:#06131F;background:var(--mint);box-shadow:0 8px 20px rgba(61,224,174,.28)}
+  .pbm-btn.link:hover{background:#57EDBF;transform:translateY(-1px)}
+  .pbm-btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .pbm-st{margin-left:auto;font-size:13.5px;color:#7E93AA}
+  body.pbm-lock .ui.nav,body.pbm-lock .ui.hint{opacity:0!important;pointer-events:none}
+  @media (max-width:760px){
+    .pbm{padding:10px}
+    .pbm-hd{padding:16px}
+    .pbm-ttl{font-size:20px}
+    .pbm-ttl span{font-size:13px;margin-top:5px}
+    .pbm-x{padding:9px 12px;font-size:13.5px}
+    .pbm-bd{padding:14px 12px 4px}
+    .pbm-row{font-size:16px;gap:10px;padding:9px 10px}
+    .pbm-ck{font-size:16px;padding:11px 13px}
+    .pbm-ft{padding:14px;gap:9px}
+    .pbm-btn{font-size:14.5px;padding:12px 15px;flex:1 1 auto;justify-content:center}
+    .pbm-st{margin-left:0;order:9;flex-basis:100%;text-align:center}
+  }
+  @media print{.pbm{display:none!important}}
 </style>
 </head>
 <body>
@@ -941,7 +1032,7 @@
         <div class="pg-modal">
           <div class="hd">
             <span class="t">4칸 프롬프트 원문</span>
-            <span class="copy">프롬프트 복사</span>
+            <button class="copy" id="promptOpenBtn" type="button" aria-haspopup="dialog" aria-controls="promptModal" title="4칸 프롬프트 원문 보기 · 예제 링크">프롬프트 복사</button>
           </div>
           <div class="bd">
             <div class="pf"><span class="n">1</span><span><b>입력</b> — 여러 줄 붙여넣기 · 쉼표·‘원’ 표기도 읽어라</span></div>
@@ -950,7 +1041,7 @@
             <div class="pf"><span class="n">4</span><span><b>출력</b> — 차트·표·요약 복사 버튼, 1개 HTML로</span></div>
           </div>
           <div class="ck">＋ <b>검수</b> — 합계가 표의 행 합계와 다르면 먼저 알려줘</div>
-          <div class="ft"><span class="toast">복사 완료</span>붙여넣으면 같은 화면이 나옵니다</div>
+          <div class="ft"><span class="toast" id="slideCopyToast" hidden>복사 완료</span>붙여넣으면 같은 화면이 나옵니다</div>
         </div>
 
         <div class="pg-ba">
@@ -1114,6 +1205,29 @@
 <div class="ui counter" id="counter"><b>1</b> / 8</div>
 <div class="rotate-hint">↻ 가로로 돌리면 슬라이드를 크게 볼 수 있습니다</div>
 
+<!-- ============ S5 · 4칸 프롬프트 원문 모달 ============ -->
+<div class="pbm" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" aria-hidden="true">
+  <div class="pbm-card">
+    <div class="pbm-hd">
+      <div class="pbm-ttl" id="promptModalTitle">4칸 프롬프트 원문<span>파고다 면접 때 만든 정산 미니 대시보드 · 그대로 복사해서 쓰실 수 있습니다</span></div>
+      <button class="pbm-x" id="promptCloseBtn" type="button" aria-label="모달 닫기">닫기 (ESC)</button>
+    </div>
+    <div class="pbm-bd">
+      <div class="pbm-lead">HTML 한 파일로 정산 대시보드를 만들어줘. 서버·API 키 없이 브라우저에서만 동작해야 해.</div>
+      <div class="pbm-row"><span class="n">1</span><span><b>입력</b> — 여러 줄 붙여넣는 입력창. 각 줄은 날짜 [탭] 사용처 [탭] 금액. 쉼표·‘원’ 표기도 읽어라. 샘플 15건 채우기 버튼도 넣어라.</span></div>
+      <div class="pbm-row"><span class="n">2</span><span><b>규칙</b> — 사용처 키워드로 식비·교통·사무용품·고정비·접대·회의 6가지로 분류하고, 규칙에 없는 건 ‘기타’로 모아라.</span></div>
+      <div class="pbm-row"><span class="n">3</span><span><b>계산</b> — 총지출·건수·건당 평균·카테고리별 합계와 비중. 표의 행 합계와 일치하는지 스스로 검산해라.</span></div>
+      <div class="pbm-row"><span class="n">4</span><span><b>출력</b> — 총지출 강조, 도넛·막대·표, ‘요약 복사’ 버튼. 휴대폰에서도 안 깨지는 1개 HTML 파일로.</span></div>
+      <div class="pbm-ck">＋ <b>검수</b> — 합계가 표의 행 합계와 다르면 먼저 알려줘라. 숫자를 못 찾으면 ‘자료 없음’으로 표시해라.</div>
+    </div>
+    <div class="pbm-ft">
+      <button class="pbm-btn primary" id="promptCopyBtn" type="button"><span class="lbl">원문 복사</span></button>
+      <a class="pbm-btn link" href="https://bodyagereset.co.kr/pagoda" target="_blank" rel="noopener noreferrer">새 창에서 실제 예제 열기 ↗</a>
+      <span class="pbm-st">복사되면 붙여넣어 바로 쓸 수 있습니다</span>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
@@ -1124,6 +1238,7 @@
   var jobs = document.querySelector('.jobs');
   var jobsIndex = slides.indexOf(jobs);
   var replay = document.getElementById('replay');
+  var promptOpen = false; // S5 모달이 열려 있으면 슬라이드 키·스와이프를 막는다
 
   function playJobs(){
     if (!jobs || jobsIndex < 0) return;
@@ -1153,6 +1268,10 @@
 
   document.addEventListener('keydown', function(e){
     var k = e.key;
+    if (promptOpen){
+      if (k === 'Escape' || k === 'Esc'){ e.preventDefault(); closePrompt(); }
+      return;
+    }
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace'){ e.preventDefault(); prev(); }
     else if (k === 'Home'){ e.preventDefault(); go(0); }
@@ -1168,14 +1287,107 @@
 
   // touch swipe
   var x0 = null, y0 = null;
-  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchstart', function(e){ if (promptOpen) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
   document.addEventListener('touchend', function(e){
+    if (promptOpen) { x0 = null; y0 = null; return; }
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0;
     var dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ dx < 0 ? next() : prev(); }
     x0 = null; y0 = null;
   }, {passive:true});
+
+  // ---------- S5 · 4칸 프롬프트 원문 모달 ----------
+  var PROMPT_TEXT = "HTML 한 파일로 정산 대시보드를 만들어줘. 서버·API 키 없이 브라우저에서만 동작해야 해.\n" +
+    "① 입력: 여러 줄 붙여넣는 입력창. 각 줄은 날짜 [탭] 사용처 [탭] 금액, 쉼표·'원' 표기도 읽어라. 샘플 15건 채우기 버튼도 넣어라.\n" +
+    "② 규칙: 사용처 키워드로 식비·교통·사무용품·고정비·접대·회의로 분류하고, 규칙에 없는 건 '기타'로 모아라.\n" +
+    "③ 계산: 총 지출·건수·건당 평균·카테고리별 합계와 비중. 표의 행 합계와 일치하는지 스스로 검산해라.\n" +
+    "④ 출력: 총 지출 강조, 도넛·막대·표, '요약 복사' 버튼, 휴대폰에서도 안 깨지는 1개 HTML로.\n" +
+    "＋ 검수: 합계가 표의 행 합계와 다르면 먼저 알려줘라. 숫자를 못 찾으면 '자료 없음'으로 표시해라.";
+  var promptModal = document.getElementById('promptModal');
+  var promptOpenBtn = document.getElementById('promptOpenBtn');
+  var promptCloseBtn = document.getElementById('promptCloseBtn');
+  var promptCopyBtn = document.getElementById('promptCopyBtn');
+  var promptState = promptModal ? promptModal.querySelector('.pbm-st') : null;
+  var slideCopyToast = document.getElementById('slideCopyToast');
+  var promptStateText = promptState ? promptState.textContent : '';
+  var lastFocus = null;
+
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(t);
+    }
+    return new Promise(function(res, rej){
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, t.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      ok ? res() : rej(new Error('copy blocked'));
+    });
+  }
+
+  function openPrompt(){
+    if (!promptModal || promptOpen) return;
+    lastFocus = document.activeElement;
+    promptOpen = true;
+    promptModal.classList.add('open');
+    promptModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pbm-lock');
+    setTimeout(function(){ if (promptCloseBtn) promptCloseBtn.focus({preventScroll:true}); }, 30);
+  }
+
+  function closePrompt(){
+    if (!promptModal || !promptOpen) return;
+    promptOpen = false;
+    promptModal.classList.remove('open');
+    promptModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pbm-lock');
+    // 슬라이드 인덱스·해시를 건드리지 않는다 → 닫아도 5 / 8 그대로
+    if (lastFocus && lastFocus.focus){
+      try { lastFocus.focus({preventScroll:true}); } catch (err) { lastFocus.focus(); }
+    }
+    lastFocus = null;
+  }
+
+  function flashCopyDone(){
+    if (slideCopyToast){
+      slideCopyToast.hidden = false;
+      setTimeout(function(){ slideCopyToast.hidden = true; }, 2400);
+    }
+  }
+
+  if (promptOpenBtn){
+    promptOpenBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openPrompt(); });
+    promptOpenBtn.addEventListener('keydown', function(e){
+      var k = e.key;
+      if (k === 'Enter' || k === ' ' || k === 'Spacebar'){ e.preventDefault(); e.stopPropagation(); openPrompt(); }
+      else if (k === 'Tab'){ e.stopPropagation(); }
+    });
+  }
+  if (promptCloseBtn) promptCloseBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closePrompt(); });
+  if (promptModal) promptModal.addEventListener('click', function(e){ if (e.target === promptModal) closePrompt(); });
+  if (promptCopyBtn) promptCopyBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var lbl = promptCopyBtn.querySelector('.lbl');
+    var orig = lbl ? lbl.textContent : '';
+    copyText(PROMPT_TEXT).then(function(){
+      promptCopyBtn.classList.add('ok');
+      if (lbl) lbl.textContent = '복사 완료';
+      if (promptState) promptState.textContent = '복사 완료 — 붙여넣으면 같은 화면이 나옵니다';
+      flashCopyDone();
+      setTimeout(function(){
+        promptCopyBtn.classList.remove('ok');
+        if (lbl) lbl.textContent = orig;
+        if (promptState) promptState.textContent = promptStateText;
+      }, 2400);
+    }).catch(function(){
+      if (promptState) promptState.textContent = '브라우저가 복사를 막았습니다 — 다시 한 번 눌러 주세요';
+    });
+  });
 
   // fit 16:9 stage inside the *actual* visual viewport (mobile toolbars, zoom, iOS safe areas)
   var stage = document.getElementById('stage');
