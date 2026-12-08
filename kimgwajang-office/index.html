@@ -379,7 +379,7 @@
       <div class="sec-head">
         <h2>다가오는 핵심 일정</h2>
         <span class="count" id="scCount">9</span>
-        <span class="hint">12/02 ~ 12/13</span>
+        <span class="hint" id="scRange"></span>
       </div>
       <div id="schedule"></div>
     </div>
@@ -574,6 +574,14 @@
   /* ---------------- schedule ---------------- */
   function renderSchedule(list){
     $("scCount").textContent = list.length;
+    var days = (list || []).map(function(s){
+      var m = String(s.date || "").match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+      return m ? { label: s.date, key: (+m[1]) * 100 + (+m[2]) } : null;
+    }).filter(Boolean);
+    if (days.length) {
+      days.sort(function(a, b){ return a.key - b.key; });
+      $("scRange").textContent = days[0].label + " ~ " + days[days.length - 1].label;
+    }
     $("schedule").innerHTML = list.map(function(s){
       return '<div class="sc-day">' +
         '<div class="sc-date"><b>' + esc(s.date) + '</b><span>' + esc(s.day || "") + '요일</span></div>' +
